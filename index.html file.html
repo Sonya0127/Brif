@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Универсальный бриф — Логотип / Брендбук / Сайт</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .bg-mesh{background: radial-gradient(800px 400px at 10% 10%,#e6f0ff55,transparent 50%),
+                          radial-gradient(700px 380px at 90% 20%,#ffe6f055,transparent 50%),
+                          radial-gradient(900px 480px at 30% 90%,#e6fff055,transparent 50%),
+                          linear-gradient(#f8fafc,#f8fafc)}
+    .card{background:white;box-shadow:0 10px 30px -12px rgba(2,6,23,.15)}
+    .seg input{display:none}
+    .seg label{cursor:pointer;padding:.5rem .9rem;border-radius:.75rem;font-weight:600;color:#0f172a}
+    .seg input:checked + label{background:#0f172a;color:white}
+    .hidden-sec{display:none}
+    @media (prefers-color-scheme: dark){body{background:#0b1220;color:#e5e7eb}.card{background:#0f172a;border:1px solid #1f2a44}.seg label{color:#e5e7eb}}
+  </style>
+</head>
+<body class="bg-mesh">
+  <header class="relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6 pt-12 pb-6 md:pt-16 md:pb-8">
+      <h1 class="text-3xl md:text-4xl font-bold leading-tight">Универсальный бриф</h1>
+      <p class="mt-3 text-slate-600">Выберите тип: Логотип, Брендбук или Сайт. Мини‑форма, без ссылок — только суть.</p>
+      <div class="seg mt-5 inline-flex gap-2 rounded-xl bg-white/70 p-1 border border-slate-200 card !shadow-none">
+        <div>
+          <input id="t-logo" type="radio" name="brief_type" value="logo" checked>
+          <label for="t-logo">Логотип</label>
+        </div>
+        <div>
+          <input id="t-brand" type="radio" name="brief_type" value="brandbook">
+          <label for="t-brand">Брендбук</label>
+        </div>
+        <div>
+          <input id="t-site" type="radio" name="brief_type" value="website">
+          <label for="t-site">Сайт</label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 pb-20">
+    <form id="briefForm" class="card rounded-2xl p-6 md:p-8 border border-slate-200/60" method="POST" action="https://formsubmit.co/ponosony@gmail.com">
+      <!-- FormSubmit служебные поля -->
+      <input type="hidden" name="_subject" id="_subject" value="Новый бриф: Логотип" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="summary" id="summaryField" value="" />
+      <input type="hidden" name="brief_type_label" id="brief_type_label" value="Логотип" />
+
+      <!-- 1. О компании (общий блок) -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold">О компании</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Название компании <span class="text-rose-600">*</span></span>
+            <input required name="company_name" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Напр.: GRILLIANT" />
+          </label>
+          <label class="block"><span class="text-sm font-medium">Сфера деятельности <span class="text-rose-600">*</span></span>
+            <input required name="company_industry" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Напр.: HoReCa, EdTech, девелопмент" />
+          </label>
+        </div>
+        <label class="block"><span class="text-sm font-medium">Примеры товаров/услуг <span class="text-rose-600">*</span></span>
+          <textarea required name="offer_examples" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Что вы продаёте или предлагаете (коротко)"></textarea>
+        </label>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Адрес сайта (если есть)</span>
+            <input name="website_url" type="url" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="https://..." />
+          </label>
+          <label class="block"><span class="text-sm font-medium">Соцсети</span>
+            <input name="socials" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="@instagram, @telegram и т. п." />
+          </label>
+        </div>
+      </section>
+
+      <hr class="my-6 border-slate-200/70" />
+
+      <!-- ЛОГОТИП -->
+      <section class="space-y-4" data-section="logo">
+        <h2 class="text-xl font-semibold">Бриф на логотип</h2>
+        <label class="block"><span class="text-sm font-medium">Целевая аудитория (кто и для чего к вам приходит) <span class="text-rose-600">*</span></span>
+          <textarea data-req-logo name="target_audience" rows="3" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Сегменты, мотивации"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Идея логотипа — что он должен передавать? <span class="text-rose-600">*</span></span>
+          <textarea data-req-logo name="logo_idea" rows="3" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Ключевая мысль/история/обещание"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Какие визуальные образы отражают суть бренда?</span>
+          <input name="logo_imagery" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Животные, знаки, предметы и пр." />
+        </label>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Желаемые графические элементы</span>
+            <input name="logo_graphics" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Геометрия, иконка, монограмма, контрформа" />
+          </label>
+          <label class="block"><span class="text-sm font-medium">Приписка под логотипом (descriptor)</span>
+            <input name="logo_descriptor" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Напр.: since 2011 / city / категория" />
+          </label>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Цвета — использовать</span>
+            <input name="pref_colors" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="#0A84FF, графит, молочный …" />
+          </label>
+          <label class="block"><span class="text-sm font-medium">Цвета — исключить</span>
+            <input name="ban_colors" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="#FF0000 …" />
+          </label>
+        </div>
+        <fieldset class="mt-2">
+          <legend class="text-sm font-medium mb-2">Язык логотипа</legend>
+          <div class="grid sm:grid-cols-4 gap-2">
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_langs[]" value="RU" class="rounded"/> RU</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_langs[]" value="EN" class="rounded"/> EN</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_langs[]" value="RU+EN" class="rounded"/> RU+EN</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_langs[]" value="только знак" class="rounded"/> только знак</label>
+          </div>
+        </fieldset>
+        <label class="block"><span class="text-sm font-medium">Стиль логотипа (отметьте подходящие)</span>
+          <div class="mt-2 grid sm:grid-cols-3 gap-2 text-sm">
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="минимализм"/> Минимализм</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="максимализм"/> Максимализм</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="типографика"/> Типографика</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="геометрия"/> Геометрия</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="рукописный"/> Рукописный</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="брютализм"/> Брутализм</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="винтаж"/> Винтаж</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="футуристичный"/> Футуристичный</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="люксовый"/> Люксовый</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="logo_style[]" value="органичный"/> Органичный</label>
+          </div>
+        </label>
+        <fieldset class="mt-2">
+          <legend class="text-sm font-medium mb-2">Предпочтительная структура логотипа</legend>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <label class="inline-flex items-center gap-2"><input type="radio" name="logo_structure" value="комбинированный (знак+надпись)" class="rounded"/> Комбинированный (знак + надпись)</label>
+            <label class="inline-flex items-center gap-2"><input type="radio" name="logo_structure" value="встроенный знак" class="rounded"/> Логотип со встроенным фирменным знаком</label>
+            <label class="inline-flex items-center gap-2"><input type="radio" name="logo_structure" value="шрифтовой" class="rounded"/> Шрифтовой логотип</label>
+            <label class="inline-flex items-center gap-2"><input type="radio" name="logo_structure" value="эмблема/герб" class="rounded"/> Герб / эмблема</label>
+          </div>
+        </fieldset>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Примеры логотипов, которые нравятся (названия брендов)</span>
+            <textarea name="liked_logos" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Напр.: Dior, Airbnb, Moncler — что нравится"></textarea>
+          </label>
+          <label class="block"><span class="text-sm font-medium">Примеры логотипов, которые не нравятся</span>
+            <textarea name="disliked_logos" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Названия и почему"></textarea>
+          </label>
+        </div>
+        <label class="block"><span class="text-sm font-medium">Конкуренты (названия + кратко их логотип)</span>
+          <textarea name="logo_competitors" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Кто конкуренты и какие у них логотипы"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Дополнительная информация</span>
+          <textarea name="logo_extra" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Любые уточнения по задаче"></textarea>
+        </label>
+      </section>
+
+      <!-- БРЕНДБУК -->
+      <section class="space-y-4 hidden-sec" data-section="brandbook">
+        <h2 class="text-xl font-semibold">Бриф на брендбук</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Что представляет собой продукт? <span class="text-rose-600">*</span></span>
+            <input data-req-brand name="bb_product" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Товар, услуга или компания? Пример: юридические услуги" />
+          </label>
+          <label class="block"><span class="text-sm font-medium">Ценовая характеристика</span>
+            <input name="bb_pricepoint" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Низкий/средний/высокий; комментарии" />
+          </label>
+        </div>
+        <label class="block"><span class="text-sm font-medium">Суть бренда (миссия) <span class="text-rose-600">*</span></span>
+          <textarea data-req-brand name="bb_essence" rows="3" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Основная идея/зачем существует"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Уникальное торговое предложение (УТП) <span class="text-rose-600">*</span></span>
+          <input data-req-brand name="bb_uvp" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Напр.: лучший ассортимент / лучшие практики" />
+        </label>
+        <label class="block"><span class="text-sm font-medium">3 основные характеристики/преимущества</span>
+          <input name="bb_benefits" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Цена, качество, сервис …" />
+        </label>
+        <label class="block"><span class="text-sm font-medium">Какие ощущения и образ должен вызывать бренд?</span>
+          <input name="bb_feelings" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Веселье, наслаждение, уверенность, безопасность, вызов…" />
+        </label>
+        <label class="block"><span class="text-sm font-medium">Носители фирменного стиля (выберите до 10 — остальное за доп. плату) <span class="text-rose-600">*</span></span>
+          <div id="bbAssets" class="mt-2 grid sm:grid-cols-2 gap-2 text-sm">
+            <!-- список из задания -->
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Визитная (корпоративная)"/> Визитная карточка: корпоративная</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Визитная (персональная)"/> Визитная карточка: персональная</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Бланк"/> Бланк</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Факс-бланк"/> Факс-бланк</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Конверт DL"/> Конверт: евро (DL)</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Конверт C4"/> Конверт: А4 (С4)</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Конверт C5"/> Конверт: А5 (С5)</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Папка"/> Папка</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Шаблон PowerPoint"/> Шаблоны презентации PowerPoint</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Шаблоны документации"/> Шаблоны для тех/проектной документации</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Обложка CD/DVD"/> Обложка CD/DVD</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Открытка"/> Шаблон поздравительной открытки</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Приглашение"/> Шаблон приглашения</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Листовка"/> Типовая листовка/флаер</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Буклет"/> Типовой буклет</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Бейдж"/> Бейдж</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Блокнот"/> Блокнот</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Ручка"/> Ручка</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Настольный флаг"/> Настольный флаг</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Кружка"/> Кружка</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Спецодежда"/> Спецодежда (укажите — какая)</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Автотранспорт"/> Автотранспорт</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="bb_assets[]" value="Стенд"/> Стенд</label>
+          </div>
+          <div class="text-xs text-slate-600 mt-1">Можно выбрать до <b>10</b> носителей. Остальные — по договорённости (не входят в базовый пакет).</div>
+          <div id="bbAssetsCount" class="text-xs text-slate-600"></div>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Что ещё важно знать?</span>
+          <textarea name="bb_extra" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Любые детали, которые уточняют задачу"></textarea>
+        </label>
+      </section>
+
+      <!-- САЙТ -->
+      <section class="space-y-4 hidden-sec" data-section="website">
+        <h2 class="text-xl font-semibold">Бриф на сайт</h2>
+        <h3 class="font-semibold">О бизнесе</h3>
+        <label class="block"><span class="text-sm font-medium">Цели и задачи бизнеса <span class="text-rose-600">*</span></span>
+          <textarea data-req-site name="site_business_goals" rows="3" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Основная идея проекта и какие цели покрывает"></textarea>
+        </label>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Планируется ли расширение сайта? Куда?</span>
+            <input name="site_scale" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Планы развития" />
+          </label>
+          <label class="block"><span class="text-sm font-medium">MVP сейчас? (да/нет)</span>
+            <input name="site_mvp" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Если да — что входит" />
+          </label>
+        </div>
+        <h3 class="font-semibold mt-4">О пользователях</h3>
+        <label class="block"><span class="text-sm font-medium">Портрет ЦА</span>
+          <textarea name="site_users" rows="3" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Мини-портрет типичного пользователя"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Характерные черты/привычки</span>
+          <textarea name="site_traits" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Привычки, потребности, вкусы"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Боли ЦА</span>
+          <textarea name="site_pains" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Что мешает/не получается"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Как сайт покрывает эти боли</span>
+          <textarea name="site_solutions" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Какие фичи помогают"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Условия использования сайта</span>
+          <textarea name="site_usage_context" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="С компьютера/телефона, во время занятий и т. п."></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Расширение ЦА (если нужно)</span>
+          <textarea name="site_expand_audience" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="В каком направлении" ></textarea>
+        </label>
+        <h3 class="font-semibold mt-4">О конкурентах</h3>
+        <label class="block"><span class="text-sm font-medium">Конкуренты: сильные/слабые стороны</span>
+          <textarea name="site_competitors" rows="3" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Прямые/косвенные конкуренты, их сильные и слабые стороны"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Килл-фича/ключевое отличие</span>
+          <textarea name="site_killer_feature" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Главное действие и на что делаем акцент"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Референсы (описанием, без ссылок)</span>
+          <textarea name="site_refs" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Dribbble/Behance/реальные проекты — что нравится и почему"></textarea>
+        </label>
+        <h3 class="font-semibold mt-4">О визуале</h3>
+        <label class="block"><span class="text-sm font-medium">Что означает ваше название?</span>
+          <textarea name="site_name_meaning" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Ассоциации, смысл названия"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Готовая айдентика (если есть) — перечислите</span>
+          <textarea name="site_brand_assets" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Лого (SVG), шрифт (TTF/OTF), брендовые цвета"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Пожелания к стилю</span>
+          <textarea name="site_style_prefs" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Тематика/цвета/приёмы"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Бренд в прилагательных</span>
+          <textarea name="site_brand_adjectives" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Какие слова должны приходить на ум"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Ассоциации/метафоры</span>
+          <textarea name="site_associations" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="С кем/чем хотите ассоциироваться"></textarea>
+        </label>
+        <label class="block"><span class="text-sm font-medium">Табу</span>
+          <textarea name="site_taboos" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Чего точно не должно быть"></textarea>
+        </label>
+        <h3 class="font-semibold mt-4">Технические требования</h3>
+        <label class="block"><span class="text-sm font-medium">Функции и интеграции</span>
+          <textarea name="site_features" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Формы, поп-апы, CRM, аналитика"></textarea>
+        </label>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Домен/SEO/запуск</span>
+            <textarea name="site_domain_seo" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="Есть ли домен? Нужна ли помощь с запуском?"></textarea>
+          </label>
+          <label class="block"><span class="text-sm font-medium">Срок запуска</span>
+            <input name="site_deadline" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" placeholder="До какой даты" />
+          </label>
+        </div>
+      </section>
+
+      <hr class="my-6 border-slate-200/70" />
+
+      <!-- Контакты и отправка -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold">Контакты</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium">Ваше имя <span class="text-rose-600">*</span></span>
+            <input required name="client_name" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" />
+          </label>
+          <label class="block"><span class="text-sm font-medium">Email для связи <span class="text-rose-600">*</span></span>
+            <input required name="email" type="email" class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-slate-500" />
+          </label>
+        </div>
+        <label class="inline-flex items-center gap-2"><input required type="checkbox" class="rounded" name="consent" value="yes" /> <span class="text-sm">Согласен(на) на обработку данных и получение ответа по email</span></label>
+
+        <div class="pt-2 flex items-center justify-between gap-4">
+          <div class="text-sm text-slate-500" id="progressNote">Заполнено: 0%</div>
+          <button class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800" type="submit">Отправить бриф</button>
+        </div>
+        <p class="mt-3 text-sm text-slate-500">После отправки проверьте входящие: FormSubmit пришлёт письмо‑подтверждение (один раз).</p>
+      </section>
+    </form>
+  </main>
+
+  <footer class="max-w-4xl mx-auto px-6 pb-10 text-center text-xs text-slate-500">© Ваше имя / студия.</footer>
+
+  <script>
+    const form = document.getElementById('briefForm');
+    const progressNote = document.getElementById('progressNote');
+    const subjectEl = document.getElementById('_subject');
+    const typeLabel = document.getElementById('brief_type_label');
+
+    // Ограничение: не более 10 носителей для брендбука
+    const bbAssets = document.getElementById('bbAssets');
+    const bbAssetsCount = document.getElementById('bbAssetsCount');
+    if (bbAssets) {
+      bbAssets.addEventListener('change', () => {
+        const checked = bbAssets.querySelectorAll('input[type="checkbox"]:checked').length;
+        bbAssetsCount.textContent = `Выбрано: ${checked}/10`;
+        if (checked > 10) {
+          // откатываем последнее действие
+          const last = Array.from(bbAssets.querySelectorAll('input[type="checkbox"]:checked')).pop();
+          if (last) last.checked = false;
+          bbAssetsCount.textContent = `Выбрано: ${checked-1}/10 (лимит 10)`;
+        }
+      });
+    }
+
+    const REQ_BY_TYPE = {
+      logo: ['company_name','company_industry','offer_examples','target_audience','logo_idea','client_name','email','consent'],
+      brandbook: ['company_name','company_industry','offer_examples','bb_product','bb_essence','bb_uvp','client_name','email','consent'],
+      website: ['company_name','company_industry','offer_examples','site_business_goals','client_name','email','consent']
+    };
+
+    function currentType(){
+      return document.querySelector('input[name="brief_type"]:checked').value;
+    }
+
+    function toggleSections(){
+      const t = currentType();
+      document.querySelectorAll('[data-section]').forEach(sec=>{
+        sec.classList.toggle('hidden-sec', sec.getAttribute('data-section')!==t);
+      });
+      // переключаем required
+      document.querySelectorAll('[data-req-logo],[data-req-brand],[data-req-site]').forEach(el=> el.removeAttribute('required'));
+      if(t==='logo') document.querySelectorAll('[data-req-logo]').forEach(el=> el.setAttribute('required','required'));
+      if(t==='brandbook') document.querySelectorAll('[data-req-brand]').forEach(el=> el.setAttribute('required','required'));
+      if(t==='website') document.querySelectorAll('[data-req-site]').forEach(el=> el.setAttribute('required','required'));
+      // тема письма + ярлык
+      const subjMap = {logo: 'Новый бриф: Логотип', brandbook: 'Новый бриф: Брендбук', website: 'Новый бриф: Сайт'};
+      subjectEl.value = subjMap[t];
+      typeLabel.value = subjMap[t].replace('Новый бриф: ','');
+      updateProgress();
+      save();
+    }
+
+    function updateProgress(){
+      const req = REQ_BY_TYPE[currentType()] || [];
+      let done = 0;
+      req.forEach(n=>{ const el=form.querySelector(`[name="${n}"]`); if(!el) return; if((el.type==='checkbox' && el.checked) || (el.value && el.value.trim())) done++; });
+      progressNote.textContent = `Заполнено: ${Math.round(done/Math.max(1,req.length)*100)}%`;
+    }
+
+    function buildSummary(){
+      const t = currentType();
+      const d = new FormData(form), g=n=>d.get(n)||'', ga=n=>d.getAll(n).join(', ');
+      let out = `Тип брифа: ${typeLabel.value}
+Компания: ${g('company_name')}
+Сфера: ${g('company_industry')}
+Услуги/товары: ${g('offer_examples')}
+Сайт: ${g('website_url')}
+Соцсети: ${g('socials')}
+
+`;
+      if(t==='logo'){
+        out += `ЦА: ${g('target_audience')}
+Идея логотипа: ${g('logo_idea')}
+Образы: ${g('logo_imagery')}
+Граф. элементы: ${g('logo_graphics')}
+Приписка: ${g('logo_descriptor')}
+Язык: ${ga('logo_langs[]')}
+Стиль: ${ga('logo_style[]')}
+Структура: ${g('logo_structure')}
+Цвета: ${g('pref_colors')} | исключить: ${g('ban_colors')}
+Нравятся: ${g('liked_logos')}
+Не нравятся: ${g('disliked_logos')}
+Конкуренты: ${g('logo_competitors')}
+Дополнительно: ${g('logo_extra')}
+`;
+      }
+      if(t==='brandbook'){
+        out += `Продукт: ${g('bb_product')}
+Суть бренда: ${g('bb_essence')}
+УТП: ${g('bb_uvp')}
+Преимущества: ${g('bb_benefits')}
+Цена: ${g('bb_pricepoint')}
+Ощущения/образ: ${g('bb_feelings')}
+Носители (до 10): ${ga('bb_assets[]')}
+Дополнительно: ${g('bb_extra')}
+`;
+      }
+      if(t==='website'){
+        out += `Цели/задачи: ${g('site_business_goals')}
+Расширение: ${g('site_scale')}
+MVP: ${g('site_mvp')}
+Пользователи: ${g('site_users')}
+Черты: ${g('site_traits')}
+Боли: ${g('site_pains')}
+Решения: ${g('site_solutions')}
+Контекст использования: ${g('site_usage_context')}
+Расширение ЦА: ${g('site_expand_audience')}
+Конкуренты: ${g('site_competitors')}
+Килл‑фича: ${g('site_killer_feature')}
+Референсы: ${g('site_refs')}
+Название — смысл: ${g('site_name_meaning')}
+Айдентика: ${g('site_brand_assets')}
+Пожелания к стилю: ${g('site_style_prefs')}
+Бренд (прилагательные): ${g('site_brand_adjectives')}
+Ассоциации: ${g('site_associations')}
+Табу: ${g('site_taboos')}
+Функции/интеграции: ${g('site_features')}
+Домен/SEO/запуск: ${g('site_domain_seo')}
+Срок: ${g('site_deadline')}
+`;
+      }
+      out += `
+Контакты: ${g('client_name')} <${g('email')}>`;
+      return out;
+    }
+
+    function save(){
+      document.getElementById('summaryField').value = buildSummary();
+      const data = new FormData(form), obj={};
+      for (const [k,v] of data.entries()){
+        if(obj[k]){ if(Array.isArray(obj[k])) obj[k].push(v); else obj[k]=[obj[k],v]; } else obj[k]=v;
+      }
+      obj['brief_type'] = currentType();
+      localStorage.setItem('unibrief_v2', JSON.stringify(obj));
+    }
+
+    function load(){
+      const raw = localStorage.getItem('unibrief_v2');
+      if(raw){
+        const obj = JSON.parse(raw);
+        if(obj['brief_type']){
+          const el = document.querySelector(`input[name="brief_type"][value="${obj['brief_type']}"]`);
+          if(el) el.checked = true;
+        }
+        [...form.elements].forEach(el=>{
+          if(!el.name || el.name==='brief_type') return;
+          const v = obj[el.name]; if(v===undefined) return;
+          if(el.type==='checkbox' || el.type==='radio'){
+            if(Array.isArray(v)) el.checked = v.includes(el.value); else el.checked = v===el.value;
+          } else { el.value = v; }
+        });
+      }
+      toggleSections();
+      document.getElementById('summaryField').value = buildSummary();
+    }
+
+    window.addEventListener('DOMContentLoaded', load);
+    form.addEventListener('input', ()=>{ updateProgress(); save(); });
+    form.addEventListener('change', ()=>{ updateProgress(); save(); });
+    document.querySelectorAll('input[name="brief_type"]').forEach(r=> r.addEventListener('change', toggleSections));
+    form.addEventListener('submit', ()=>{ document.getElementById('summaryField').value = buildSummary(); });
+  </script>
+</body>
+</html>
